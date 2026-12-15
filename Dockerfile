@@ -16,10 +16,13 @@ ENV APP_VERSION=$APP_VERSION
 RUN apk update \
     && apk upgrade --no-cache \
     && apk add --no-cache --upgrade \
-        libssl3=3.5.9-r1 \
-        libcrypto3=3.5.9-r1 \
+        libssl3=3.5.10-r0 \
+        libcrypto3=3.5.10-r0 \
         zlib=1.4-r0 \
         musl \
+        busybox=1.37.0-r32 \
+        busybox-binsh=1.37.0-r32 \
+        ssl_client=1.37.0-r32 \
     && apk del --no-cache \
         gnupg \
         gpg \

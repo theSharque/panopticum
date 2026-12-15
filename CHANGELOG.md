@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [8.4.14] - 2026-12-15
+
+### Security
+
+- Docker runtime: pin `libssl3` / `libcrypto3` to 3.5.10-r0 (CVE-2026-107493, CVE-2026-84786, CVE-2026-124709, CVE-2026-121482, CVE-2026-107494, CVE-2026-84785, CVE-2026-120666)
+- Docker runtime: pin `busybox` / `busybox-binsh` / `ssl_client` to 1.37.0-r32 (CVE-2026-140044; Alpine 3.24)
+
 ## [8.4.13] - 2026-11-24
 
 ### Security
