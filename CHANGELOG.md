@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [8.4.15] - 2026-12-21
+
+### Security
+
+- Docker runtime: Alpine 3.25 + Temurin 17 JRE (`busybox` 1.38.0-r13, `musl` 1.2.6-r7; CVE-2026-140044, CVE-2026-124747, CVE-2025-60876, CVE-2026-38753, CVE-2026-38754, CVE-2026-38755, CVE-2026-107891)
+
 ## [8.4.14] - 2026-12-15
 
 ### Security

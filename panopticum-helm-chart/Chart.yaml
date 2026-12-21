@@ -1,8 +1,8 @@
 apiVersion: v2
 name: panopticum
 description: A tool for developers and QA — web interface for viewing and managing database connections
-version: 1.0.17
-appVersion: "8.4.14"
+version: 1.0.18
+appVersion: "8.4.15"
 type: application
 keywords:
   - database
@@ -30,12 +30,12 @@ annotations:
   artifacthub.io/prerelease: "false"
   artifacthub.io/changes: |
     - kind: changed
-      description: App image 8.4.14
+      description: App image 8.4.15
     - kind: security
-      description: Alpine OpenSSL 3.5.10-r0 and busybox 1.37.0-r32 CVE fixes
+      description: Alpine 3.25 runtime, busybox 1.38.0-r13 and musl 1.2.6-r7 CVE fixes
   artifacthub.io/images: |
     - name: panopticum
-      image: sharque/panopticum:v8.4.14
+      image: sharque/panopticum:v8.4.15
   artifacthub.io/links: |
     - name: Source
       url: https://github.com/thesharque/panopticum

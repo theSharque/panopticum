@@ -8,36 +8,50 @@ COPY src src/
 
 RUN ./gradlew shadowJar --no-daemon
 
-FROM eclipse-temurin:17-jre-alpine
+FROM alpine:3.25
 
 ARG APP_VERSION=dev
-ENV APP_VERSION=$APP_VERSION
+ENV APP_VERSION=$APP_VERSION \
+    JAVA_HOME=/opt/java/openjdk \
+    LANG=en_US.UTF-8 \
+    LANGUAGE=en_US:en \
+    LC_ALL=en_US.UTF-8
+ENV PATH="${JAVA_HOME}/bin:${PATH}"
 
 RUN apk update \
     && apk upgrade --no-cache \
     && apk add --no-cache --upgrade \
+        ca-certificates \
+        gnupg \
+        musl-locales \
+        musl-locales-lang \
+        tzdata \
         libssl3=3.5.10-r0 \
         libcrypto3=3.5.10-r0 \
         zlib=1.4-r0 \
-        musl \
-        busybox=1.37.0-r32 \
-        busybox-binsh=1.37.0-r32 \
-        ssl_client=1.37.0-r32 \
+        musl=1.2.6-r7 \
+        busybox=1.38.0-r13 \
+        busybox-binsh=1.38.0-r13 \
+        ssl_client=1.38.0-r13 \
+    && wget -O /tmp/openjdk.tar.gz \
+        "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_x64_alpine-linux_hotspot_17.0.21.1_2.tar.gz" \
+    && wget -O /tmp/openjdk.tar.gz.sig \
+        "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_x64_alpine-linux_hotspot_17.0.21.1_2.tar.gz.sig" \
+    && export GNUPGHOME="$(mktemp -d)" \
+    && gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B \
+    && gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz \
+    && rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig \
+    && echo "99fabb8e2517861fbbf1fc26103ee62240ec693340c4c7a812f7043e82acb203  /tmp/openjdk.tar.gz" | sha256sum -c - \
+    && mkdir -p "$JAVA_HOME" \
+    && tar --extract --file /tmp/openjdk.tar.gz --directory "$JAVA_HOME" --strip-components 1 --no-same-owner \
+    && rm -f /tmp/openjdk.tar.gz \
+    && java --version \
     && apk del --no-cache \
         gnupg \
         gpg \
         gpg-agent \
         gpgsm \
         dirmngr \
-        fontconfig \
-        ttf-dejavu \
-        openssl \
-        coreutils \
-        coreutils-env \
-        coreutils-fmt \
-        coreutils-sha512sum \
-        p11-kit-trust \
-        p11-kit \
     && addgroup -g 1001 app \
     && adduser -u 1001 -G app -s /sbin/nologin -D app
 

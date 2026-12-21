@@ -4,7 +4,7 @@ plugins {
     id("com.diffplug.spotless") version "8.5.1"
 }
 
-version = "8.4.14"
+version = "8.4.15"
 group = "com.panopticum"
 
 repositories {
