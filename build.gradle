@@ -4,7 +4,7 @@ plugins {
     id("com.diffplug.spotless") version "8.5.1"
 }
 
-version = "8.4.15"
+version = "8.5.0"
 group = "com.panopticum"
 
 repositories {
@@ -12,7 +12,7 @@ repositories {
 }
 
 micronaut {
-    version = project.findProperty("micronautVersion") ?: "4.10.7"
+    version = project.findProperty("micronautVersion") ?: "4.10.28"
     runtime("netty")
     testRuntime("junit5")
     processing {
@@ -85,8 +85,8 @@ configurations.all {
                 }
             }
             if (details.requested.group == "io.netty") {
-                details.useVersion("4.2.13.Final")
-                details.because("CVE-2026-42577, CVE-2026-42583, CVE-2026-42587 and related 2026 Netty codec/transport fixes")
+                details.useVersion("4.2.22.Final")
+                details.because("Micronaut 4.10.28 / Netty 4.2.22.Final HTTP and TLS advisories")
             }
             if (details.requested.group == "dnsjava" && details.requested.name == "dnsjava") {
                 details.useVersion("3.5.3")
@@ -109,12 +109,12 @@ configurations.all {
                 details.because("Keep core-io on the same SDK line as java-client")
             }
             if (details.requested.group == "org.apache.httpcomponents.client5") {
-                details.useVersion("5.6.3")
-                details.because("CVE-2026-64607 httpclient5; ClickHouse and Micronaut BOM otherwise stay on 5.4.x/5.5")
+                details.useVersion("5.6.4")
+                details.because("CVE-2026-71290, CVE-2026-64607 httpclient5; ClickHouse and Micronaut BOM otherwise stay on 5.4.x/5.5")
             }
             if (details.requested.group == "org.apache.httpcomponents.core5") {
                 details.useVersion("5.4.3")
-                details.because("CVE-2026-54399 httpcore5, CVE-2026-54428 httpcore5-h2; pair with httpclient5 5.6.3")
+                details.because("CVE-2026-54399 httpcore5, CVE-2026-54428 httpcore5-h2; pair with httpclient5 5.6.4")
             }
         }
     }
@@ -157,7 +157,7 @@ dependencies {
     implementation("io.lettuce:lettuce-core:6.5.4.RELEASE")
     runtimeOnly("com.clickhouse:clickhouse-jdbc:0.9.8")
     runtimeOnly("com.clickhouse:clickhouse-http-client:0.9.8")
-    implementation("org.apache.httpcomponents.client5:httpclient5:5.6.3")
+    implementation("org.apache.httpcomponents.client5:httpclient5:5.6.4")
     implementation("org.apache.httpcomponents.core5:httpcore5:5.4.3")
     implementation("org.apache.httpcomponents.core5:httpcore5-h2:5.4.3")
     implementation("com.datastax.oss:java-driver-core:4.17.0")

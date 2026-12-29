@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [8.5.0] - 2026-12-29
+
+### Security
+
+- Pin `org.apache.httpcomponents.client5:httpclient5` to 5.6.4 (CVE-2026-71290)
+- Micronaut 4.10.28 (Netty 4.2.22.Final)
+
+### Fixed
+
+- Return JSON 400 for unavailable connections and metadata errors on `/api` instead of 500 with a null message
+
 ## [8.4.15] - 2026-12-21
 
 ### Security

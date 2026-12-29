@@ -1,8 +1,8 @@
 apiVersion: v2
 name: panopticum
 description: A tool for developers and QA — web interface for viewing and managing database connections
-version: 1.0.18
-appVersion: "8.4.15"
+version: 1.1.0
+appVersion: "8.5.0"
 type: application
 keywords:
   - database
@@ -30,12 +30,14 @@ annotations:
   artifacthub.io/prerelease: "false"
   artifacthub.io/changes: |
     - kind: changed
-      description: App image 8.4.15
+      description: App image 8.5.0
     - kind: security
-      description: Alpine 3.25 runtime, busybox 1.38.0-r13 and musl 1.2.6-r7 CVE fixes
+      description: Micronaut 4.10.28, Netty 4.2.22, httpclient5 5.6.4
+    - kind: fixed
+      description: JSON 400 for unavailable connections instead of 500
   artifacthub.io/images: |
     - name: panopticum
-      image: sharque/panopticum:v8.4.15
+      image: sharque/panopticum:v8.5.0
   artifacthub.io/links: |
     - name: Source
       url: https://github.com/thesharque/panopticum
